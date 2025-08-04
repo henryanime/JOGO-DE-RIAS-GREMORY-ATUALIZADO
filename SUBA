@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Namorada Virtual: Rias Gremory</title>
+  <style>
+    body {
+      background-color: #1c1c2e;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #rias-img {
+      width: 300px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      animation: entrance 2s ease-out;
+    }
+
+    @keyframes entrance {
+      0% { opacity: 0; transform: translateY(-100px) scale(0.8); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes finalPerfeito {
+      0% { transform: scale(1); filter: brightness(1); }
+      100% { transform: scale(1.1); filter: brightness(1.4); }
+    }
+
+    @keyframes finalRuim {
+      0% { opacity: 1; }
+      100% { opacity: 0.5; filter: grayscale(1); }
+    }
+
+    @keyframes finalNeutro {
+      0% { transform: rotate(0); }
+      100% { transform: rotate(1deg); }
+    }
+
+    #dialogo, #opcoes, #final {
+      opacity: 0;
+      transition: opacity 1s ease-in;
+    }
+
+    .visible {
+      opacity: 1;
+    }
+
+    .opcao {
+      background-color: #ff3366;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      margin: 10px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #afinidade {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+
+    #final {
+      font-size: 24px;
+      margin-top: 30px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💖 Namorada Virtual: Rias Gremory 💖</h1>
+  <img id="rias-img" src="https://i.imgur.com/7h0LqZN.png" alt="Rias Gremory">
+
+  <div id="dialogo">Oi, meu querido... Estava esperando você 😘</div>
+
+  <div id="opcoes">
+    <button class="opcao" onclick="responder(1)">Eu também estava com saudades!</button>
+    <button class="opcao" onclick="responder(2)">Tava ocupado... e você?</button>
+  </div>
+
+  <div id="afinidade">Afinidade: <span id="pontos">0</span> 💗</div>
+
+  <div id="final"></div>
+
+  <!-- Músicas para cada final -->
+  <audio id="musica-perfeita" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+  <audio id="musica-neutra" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+  <audio id="musica-ruim" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>
+
+  <script>
+    let afinidade = 0;
+    const dialogo = document.getElementById("dialogo");
+    const pontos = document.getElementById("pontos");
+    const opcoes = document.getElementById("opcoes");
+    const final = document.getElementById("final");
+    const riasImg = document.getElementById("rias-img");
+
+    const musicaPerfeita = document.getElementById("musica-perfeita");
+    const musicaNeutra = document.getElementById("musica-neutra");
+    const musicaRuim = document.getElementById("musica-ruim");
+
+    function atualizarAfinidade(valor) {
+      afinidade += valor;
+      pontos.textContent = afinidade;
+    }
+
+    function responder(opcao) {
+      if (opcao === 1) {
+        atualizarAfinidade(10);
+        dialogo.textContent = "Awn, que fofo você 😍";
+        opcoes.innerHTML = `
+          <button class="opcao" onclick="responder(3)">Você é linda, Rias.</button>
+          <button class="opcao" onclick="responder(4)">Vamos sair pra comer?</button>
+        `;
+      } else if (opcao === 2) {
+        atualizarAfinidade(-5);
+        dialogo.textContent = "Ah... entendo. Tudo bem.";
+        opcoes.innerHTML = `
+          <button class="opcao" onclick="responder(5)">Desculpa, estava pensando em você.</button>
+          <button class="opcao" onclick="responder(6)">É... vida corrida mesmo.</button>
+        `;
+      } else if (opcao === 3) {
+        atualizarAfinidade(10);
+        encerrarJogo("Você sempre me faz sorrir 😚");
+      } else if (opcao === 4) {
+        atualizarAfinidade(5);
+        encerrarJogo("Hmm, só se for no nosso lugar favorito 🍰");
+      } else if (opcao === 5) {
+        atualizarAfinidade(5);
+        encerrarJogo("Sério? Isso me deixa feliz ❤️");
+      } else if (opcao === 6) {
+        atualizarAfinidade(-5);
+        encerrarJogo("Você está distante hoje... 😢");
+      }
+    }
+
+    function encerrarJogo(mensagem) {
+      dialogo.textContent = mensagem;
+      opcoes.innerHTML = '';
+      setTimeout(() => {
+        mostrarFinal();
+      }, 2000);
+    }
+
+    function mostrarFinal() {
+      let textoFinal = "";
+
+      // Parar músicas anteriores
+      musicaPerfeita.pause();
+      musicaNeutra.pause();
+      musicaRuim.pause();
+      musicaPerfeita.currentTime = 0;
+      musicaNeutra.currentTime = 0;
+      musicaRuim.currentTime = 0;
+
+      if (afinidade >= 20) {
+        textoFinal = "💖 FINAL PERFEITO: Rias se apaixonou por você!";
+        final.style.color = "#ff99cc";
+        riasImg.style.animation = "finalPerfeito 3s infinite alternate";
+        musicaPerfeita.play();
+      } else if (afinidade >= 5) {
+        textoFinal = "🙂 FINAL NEUTRO: Vocês são bons amigos... talvez algo mais no futuro.";
+        final.style.color = "#ccccff";
+        riasImg.style.animation = "finalNeutro 3s infinite alternate";
+        musicaNeutra.play();
+      } else {
+        textoFinal = "💔 FINAL RUIM: Rias se distanciou... talvez em outra vida.";
+        final.style.color = "#888";
+        riasImg.style.animation = "finalRuim 4s forwards";
+        musicaRuim.play();
+      }
+
+      final.textContent = textoFinal;
+      final.classList.add("visible");
+    }
+  </script>
+
+</body>
+</html>
